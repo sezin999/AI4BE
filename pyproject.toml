@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai4be"
+description = "AI4BE: building energy regression for AI for Built Environments"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dynamic = ["version", "dependencies"]
+
+[project.scripts]
+ai4be = "ai4be.cli:main"
+
+[tool.setuptools]
+package-dir = {ai4be = "src"}
+packages = ["ai4be", "ai4be.modeling", "ai4be.experiments", "ai4be.reporting"]
+
+[tool.setuptools.dynamic]
+version = {file = ["VERSION"]}
+dependencies = {file = ["requirements.txt"]}
